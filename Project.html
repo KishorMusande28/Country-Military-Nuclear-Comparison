@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="Project.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Military Comparison System</title>
+</head>
+
+<body>
+    <header> <!--Header-->
+        <h1>Country Military & Nuclear Comparison</h1>
+        <p>Select two countries and compare their power</p>
+    </header>
+
+    <hr> <!--Horizontal Rule-->
+
+    <section> <!--Country Selection-->
+        <h2>Select Countries</h2>
+
+        <label>Country 1:</label>
+        <select id="Country1">
+            <option value="">---Select---</option>
+            <!--Asia Country  -->
+            <option value="India">India</option>
+            <option value="China">China</option>
+            <option value="Russia">Russia</option>
+            <option value="Japan">Japan</option>
+            <option value="Pakistan">Pakistan</option>
+            <option value="Bangladesh">Bangladesh</option>
+            <option value="Sri Lanka">Sri Lanka</option>
+            <option value="Afghanistan">Afghanistan</option>
+            <option value="Nepal">Nepal</option>
+            <option value="Saudi Arabia">Saudi Arabia</option>
+            <option value="United Arab Emirates">United Arab Emirates</option>
+            <option value="Indonesia">Indonesia</option>
+            <option value="Thailand">Thailand</option>
+            <option value="Malaysia">Malaysia</option>
+            <option value="Singapore">Singapore</option>
+            <option value="South Korea">South Korea</option>
+            <option value="North Korea">North Korea</option>
+            <option value="Israel">Israel</option>
+            <!--Africa Country -->
+            <option value="Nigeria">Nigeria</option>
+            <option value="Egypt">Egypt</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Ethiopia">Ethiopia</option>
+            <!--Europe Country-->
+            <option value="Germany">Germany</option>
+            <option value="France">France</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Italy">Italy</option>
+            <option value="Spain">Spain</option>
+            <!--North America Country-->
+            <option value="United States">United States</option>
+            <option value="Canada">Canada</option>
+            <option value="Mexico">Mexico</option>
+            <!--South America Country -->
+            <option value="Brazil">Brazil</option>
+            <option value="Argentina">Argentina</option>
+            <option value="Chile">Chile</option>
+            <!--Oceania Country -->
+            <option value="Australia">Australia</option>
+            <option value="New Zealand">New Zealand</option>
+            <!--Observer Countries-->
+            <option value="Vatican City">Vatican City</option>
+            <option value="Palestine">Palestine</option>
+        </select>
+    </section>
+
+    <br><br>
+
+    <label>Country 2:</label>
+    <select id="Country2">
+        <!--Asia Country  -->
+        <option value="">---Select---</option>
+        <option value="India">India</option>
+        <option value="China">China</option>
+        <option value="Russia">Russia</option>
+        <option value="Japan">Japan</option>
+        <option value="Pakistan">Pakistan</option>
+        <option value="Bangladesh">Bangladesh</option>
+        <option value="Sri Lanka">Sri Lanka</option>
+        <option value="Afghanistan">Afghanistan</option>
+        <option value="Nepal">Nepal</option>
+        <option value="Saudi Arabia">Saudi Arabia</option>
+        <option value="United Arab Emirates">United Arab Emirates</option>
+        <option value="Indonesia">Indonesia</option>
+        <option value="Thailand">Thailand</option>
+        <option value="Malaysia">Malaysia</option>
+        <option value="Singapore">Singapore</option>
+        <option value="South Korea">South Korea</option>
+        <option value="North Korea">North Korea</option>
+        <option value="Israel">Israel</option>
+        <!--Africa Country -->
+        <option value="Nigeria">Nigeria</option>
+        <option value="Egypt">Egypt</option>
+        <option value="South Africa">South Africa</option>
+        <option value="Kenya">Kenya</option>
+        <option value="Ethiopia">Ethiopia</option>
+        <!--Europe Country-->
+        <option value="Germany">Germany</option>
+        <option value="France">France</option>
+        <option value="United Kingdom">United Kingdom</option>
+        <option value="Italy">Italy</option>
+        <option value="Spain">Spain</option>
+        <!--North America Country-->
+        <option value="United States">United States</option>
+        <option value="Canada">Canada</option>
+        <option value="Mexico">Mexico</option>
+        <!--South America Country -->
+        <option value="Brazil">Brazil</option>
+        <option value="Argentina">Argentina</option>
+        <option value="Chile">Chile</option>
+        <!--Oceania Country -->
+        <option value="Australia">Australia</option>
+        <option value="New Zealand">New Zealand</option>
+        <!--Observer Countries-->
+        <option value="Vatican City">Vatican City</option>
+        <option value="Palestine">Palestine</option>
+    </select>
+
+    <br><br>
+    <button id="compareBtn">Compare</button>
+
+    <hr>
+    <section id="resultBox">
+
+        <h2>Comparison Result</h2>
+
+        <div id="comparisonContainer">
+
+            <!-- Country 1 Card -->
+            <div id="country1Card" class="country-card">
+
+                <div class="card-content">
+
+                    <h3 id="c1Name">Country 1</h3>
+
+                    <p>Army :- <span id="c1Army">-</span></p>
+
+                    <p>Land Army :- <span id="c1LandArmy">-</span></p>
+
+                    <p>Navy :- <span id="c1Navy">-</span></p>
+
+                    <p>Airforce :- <span id="c1Airforce">-</span></p>
+
+                    <p>Nuclear :- <span id="c1Nuclear">-</span></p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Country 2 Card -->
+            <div id="country2Card" class="country-card">
+
+                <div class="card-content">
+
+                    <h3 id="c2Name">Country 2</h3>
+
+                    <p>Army :- <span id="c2Army">-</span></p>
+
+                    <p>Land Army :- <span id="c2LandArmy">-</span></p>
+
+                    <p>Navy :- <span id="c2Navy">-</span></p>
+
+                    <p>Airforce :- <span id="c2Airforce">-</span></p>
+
+                    <p>Nuclear :- <span id="c2Nuclear">-</span></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <hr>
+    <section>
+        <h2>Comparison Graph</h2>
+        <div id="chartContainer">
+            <canvas id="comparisonChart"></canvas>
+        </div>
+    </section>
+    <hr>
+
+    <section>
+        <h2>World Map</h2>
+
+        <div id="mapContainer"> </div>
+
+        
+    </section>
+    <hr>
+
+<section id="distanceSection">
+
+    <h2>Distance Between Countries</h2>
+
+    <h3 id="distanceResult">
+        Select two countries
+    </h3>
+
+</section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="Project.js"></script>
+</body>
+
+</html>
